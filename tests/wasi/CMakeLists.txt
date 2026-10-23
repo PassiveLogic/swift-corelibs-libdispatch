@@ -15,7 +15,8 @@ foreach(test
     serial_lane_fairness
     wait_diagnostics
     scheduler_no_pump
-    scheduler_pump)
+    scheduler_pump
+    main_queue_perform)
   add_unit_test(dispatch_wasi_${test}
                 SOURCES
                   dispatch_wasi_${test}.c)
