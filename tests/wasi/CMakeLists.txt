@@ -16,7 +16,9 @@ foreach(test
     wait_diagnostics
     scheduler_no_pump
     scheduler_pump
-    main_queue_perform)
+    main_queue_perform
+    constructor_main_queue
+    alloc_failure)
   add_unit_test(dispatch_wasi_${test}
                 SOURCES
                   dispatch_wasi_${test}.c)
@@ -41,3 +43,18 @@ set_tests_properties(dispatch_wasi_wait_diagnostics_top_level PROPERTIES
     "Deadlock: semaphore wait on single-threaded WASI")
 set_tests_properties(dispatch_wasi_scheduler_pump PROPERTIES
   PASS_REGULAR_EXPRESSION "Scheduler ran Dispatch inline")
+
+# Allocation failure must be a named crash, not a hang: the sole thread
+# cannot free memory while it sleeps. A 16 MiB --max-memory lets the test
+# reach the limit in milliseconds. One binary fails an object allocation,
+# the other a continuation allocation.
+add_unit_test(dispatch_wasi_alloc_failure_async
+              SOURCES
+                dispatch_wasi_alloc_failure.c)
+target_compile_definitions(dispatch_wasi_alloc_failure_async PRIVATE
+  ALLOC_FAILURE_ASYNC=1)
+foreach(test dispatch_wasi_alloc_failure dispatch_wasi_alloc_failure_async)
+  target_link_options(${test} PRIVATE "-Wl,--max-memory=16777216")
+  set_tests_properties(${test} PROPERTIES
+    PASS_REGULAR_EXPRESSION "Out of memory")
+endforeach()
