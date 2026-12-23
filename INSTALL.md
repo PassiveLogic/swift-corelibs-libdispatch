@@ -200,5 +200,8 @@ matching Swift SDK for WASI, CMake 3.26 or newer, and Ninja.
     `-DWASI_TEST_RUNNER=wasmtime`. When no runner is found, the tests
     still build and are registered but disabled.
 
-    The Swift overlay does not support WASI; `ENABLE_SWIFT=YES` is
-    rejected.
+    To build the Swift overlay too, add these options:
+
+    ```
+    -DENABLE_SWIFT=YES -DCMAKE_Swift_COMPILER="$SWIFT_TOOLCHAIN/usr/bin/swiftc" -DCMAKE_Swift_COMPILER_TARGET=wasm32-unknown-wasip1 -DCMAKE_Swift_FLAGS="-sdk $WASI_SDK/WASI.sdk -resource-dir $WASI_SDK/swift.xctoolchain/usr/lib/swift_static"
+    ```

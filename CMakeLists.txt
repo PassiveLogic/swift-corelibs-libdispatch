@@ -176,9 +176,6 @@ endif()
 option(INSTALL_PRIVATE_HEADERS "installs private headers in the same location as the public ones" OFF)
 
 option(ENABLE_SWIFT "enable libdispatch swift overlay" OFF)
-if(ENABLE_SWIFT AND WASI)
-  message(FATAL_ERROR "the libdispatch Swift overlay does not support WASI yet; set ENABLE_SWIFT=OFF")
-endif()
 if(ENABLE_SWIFT)
   enable_language(Swift)
 endif()
@@ -354,7 +351,10 @@ if(leaks_EXECUTABLE)
 endif()
 
 
-if(APPLE)
+if(WASI)
+  add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:-fmodule-map-file=${PROJECT_SOURCE_DIR}/dispatch/wasi/module.modulemap>
+                      $<$<COMPILE_LANGUAGE:C,CXX>:-fmodule-map-file=${PROJECT_SOURCE_DIR}/private/generic/module.modulemap>)
+elseif(APPLE)
   add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:-fmodule-map-file=${PROJECT_SOURCE_DIR}/dispatch/darwin/module.modulemap>
                       $<$<COMPILE_LANGUAGE:C,CXX>:-fmodule-map-file=${PROJECT_SOURCE_DIR}/private/darwin/module.modulemap>)
 else()
