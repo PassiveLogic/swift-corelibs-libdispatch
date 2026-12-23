@@ -205,3 +205,6 @@ matching Swift SDK for WASI, CMake 3.26 or newer, and Ninja.
     ```
     -DENABLE_SWIFT=YES -DCMAKE_Swift_COMPILER="$SWIFT_TOOLCHAIN/usr/bin/swiftc" -DCMAKE_Swift_COMPILER_TARGET=wasm32-unknown-wasip1 -DCMAKE_Swift_FLAGS="-sdk $WASI_SDK/WASI.sdk -resource-dir $WASI_SDK/swift.xctoolchain/usr/lib/swift_static"
     ```
+
+    `tests/wasm/README.md` tells how to run the full regression suite with
+    the toolchain file in `cmake/toolchains/WASI.cmake`.

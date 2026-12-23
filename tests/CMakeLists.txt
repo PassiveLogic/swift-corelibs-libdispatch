@@ -267,6 +267,7 @@ endforeach()
 
 if(WASI)
   add_subdirectory(wasi)
+  add_subdirectory(wasm)
 endif()
 
 if(NOT WASI)
