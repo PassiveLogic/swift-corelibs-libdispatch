@@ -1,5 +1,7 @@
 
-if(APPLE)
+if(WASI)
+  set(DISPATCH_MODULE_MAP ${PROJECT_SOURCE_DIR}/dispatch/wasi/module.modulemap)
+elseif(APPLE)
   set(DISPATCH_MODULE_MAP ${PROJECT_SOURCE_DIR}/dispatch/darwin/module.modulemap)
 else()
   set(DISPATCH_MODULE_MAP ${PROJECT_SOURCE_DIR}/dispatch/generic/module.modulemap)

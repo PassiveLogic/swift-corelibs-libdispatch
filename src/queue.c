@@ -7323,16 +7323,17 @@ dispatch_main(void)
 		DISPATCH_CLIENT_CRASH(0, "dispatch_main() called from a work item");
 	}
 	_dispatch_object_debug(&_dispatch_main_q, "%s", __func__);
-	// Drain all work, then sleep to the next timer. With no timer the wait
-	// would never end, so crash.
+	// Drain all work, then wait for the next timer or event source. With
+	// neither, the wait would never end, so crash.
 	for (;;) {
 		_dispatch_wasi_drain();
 		uint64_t deadline = _dispatch_wasi_next_timer_ns();
-		if (deadline) {
-			_dispatch_wasi_sleep_until(deadline);
+		if (deadline || _dispatch_wasi_has_event_sources()) {
+			_dispatch_wasi_wait_for_events(deadline);
 			continue;
 		}
-		DISPATCH_CLIENT_CRASH(0, "dispatch_main() with no work or timer");
+		DISPATCH_CLIENT_CRASH(0, "dispatch_main() with no work, timer, "
+				"or event source");
 	}
 #else // defined(__wasi__)
 #if HAVE_PTHREAD_MAIN_NP
