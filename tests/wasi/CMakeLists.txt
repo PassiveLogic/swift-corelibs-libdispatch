@@ -30,7 +30,8 @@ endforeach()
 set_tests_properties(dispatch_wasi_nested_wait PROPERTIES
   PASS_REGULAR_EXPRESSION "Deadlock: semaphore wait on single-threaded WASI")
 set_tests_properties(dispatch_wasi_dispatch_main_idle PROPERTIES
-  PASS_REGULAR_EXPRESSION "dispatch_main\\(\\) with no work or timer")
+  PASS_REGULAR_EXPRESSION
+    "dispatch_main\\(\\) with no work, timer, or event source")
 set_tests_properties(dispatch_wasi_wait_diagnostics PROPERTIES
   PASS_REGULAR_EXPRESSION
     "Deadlock: dispatch_sync or dispatch_async_and_wait on single-threaded WASI")

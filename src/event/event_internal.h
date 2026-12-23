@@ -705,6 +705,8 @@ bool _dispatch_wasi_drain_step(void);
 bool _dispatch_wasi_in_drain(void);
 uint64_t _dispatch_wasi_next_timer_ns(void);
 void _dispatch_wasi_sleep_until(uint64_t uptime_ns);
+bool _dispatch_wasi_has_event_sources(void);
+void _dispatch_wasi_wait_for_events(uint64_t deadline_uptime_ns);
 void _dispatch_wasi_root_queue_poke(dispatch_queue_global_t dq);
 void _dispatch_wasi_main_queue_poke(void);
 // queue.c implements these because they need its static drain functions.

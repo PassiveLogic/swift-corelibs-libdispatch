@@ -113,8 +113,12 @@ elseif(WASI)
   target_compile_definitions(dispatch PRIVATE
     DISPATCH_HW_CONFIG_UP=1
     "$<$<COMPILE_LANGUAGE:C,CXX>:_WASI_EMULATED_MMAN>"
-    "$<$<COMPILE_LANGUAGE:C,CXX>:_WASI_EMULATED_GETPID>"
+    "$<$<COMPILE_LANGUAGE:C,CXX>:_WASI_EMULATED_GETPID>")
+  # dispatch/source.h includes <signal.h> when signal emulation is on
+  target_compile_definitions(dispatch PUBLIC
     "$<$<COMPILE_LANGUAGE:C,CXX>:_WASI_EMULATED_SIGNAL>")
+  target_compile_options(dispatch INTERFACE
+    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xcc -D_WASI_EMULATED_SIGNAL>")
 endif()
 if(DISPATCH_ENABLE_ASSERTS)
   target_compile_definitions(dispatch PRIVATE
@@ -164,6 +168,7 @@ target_link_libraries(dispatch PUBLIC
   BlocksRuntime::BlocksRuntime)
 if(WASI)
   target_link_libraries(dispatch PUBLIC
+    wasi-emulated-signal
     wasi-emulated-getpid)
 endif()
 if(WIN32)
